@@ -38,3 +38,6 @@ end $$;
 drop trigger if exists docs_maol_touch on public.docs_maol;
 create trigger docs_maol_touch before insert or update on public.docs_maol
   for each row execute function public.docs_maol_touch();
+
+-- Tell the API to pick up the new table right away (otherwise: "Could not find the table ... in the schema cache").
+notify pgrst, 'reload schema';
