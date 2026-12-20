@@ -385,7 +385,7 @@ function icon(){const c=document.createElement('canvas');c.width=c.height=256;co
 
 /* ---------- local mode: outside claude.ai, data lives in this browser ---------- */
 const LKEY='maol-final-local-v1';
-const SUPA_URL='https://cavpmxohtfmlpwhzqdhg.supabase.co',SUPA_KEY='sb_publishable_pcb9pG7M7HEiMERss_XuWA_QtLaXYJS';// public by design; rows are protected by RLS
+const SUPA_URL='https://fvgefiysubszmpdyvlxj.supabase.co',SUPA_KEY='sb_publishable_veTf26LIiJx3YuFqXlQ04w_SvL2zc2A';// public by design; rows are protected by RLS
 const TABLE='docs_maol';
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -420,7 +420,7 @@ function localDB(){
 /* ---------- cloud sync (Supabase), only outside claude.ai ---------- */
 const Cloud={
  cfg(){return{url:SUPA_URL.replace(/\/+$/,''),key:SUPA_KEY}},
- sess:ld(LKEY+'-sess',null),busy:false,timer:0,state:'',lastOk:0,err:'',
+ sess:(s=>s&&s.url===SUPA_URL?s:null)(ld(LKEY+'-sess',null)),busy:false,timer:0,state:'',lastOk:0,err:'',
  on(){const c=this.cfg();return LOCAL&&!!(c.url&&c.key&&this.sess)},
  async api(path,opt={},auth=true){const c=this.cfg();const h={'apikey':c.key,'Content-Type':'application/json',...(opt.headers||{})};
   if(auth){await this.fresh();h.Authorization='Bearer '+this.sess.access_token}
@@ -428,7 +428,7 @@ const Cloud={
   try{const r=await fetch(c.url+path,{...opt,headers:h,signal:ctl.signal});const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
    if(!r.ok){const e=new Error(j?.msg||j?.message||j?.error_description||j?.error||('HTTP '+r.status));e.status=r.status;throw e}return j}
   finally{clearTimeout(to)}},
- keep(s){if(!s?.access_token)throw new Error('服务器没有返回登录信息');this.sess={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),uid:s.user?.id||this.sess?.uid,email:s.user?.email||this.sess?.email};sv(LKEY+'-sess',this.sess)},
+ keep(s){if(!s?.access_token)throw new Error('服务器没有返回登录信息');this.sess={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),uid:s.user?.id||this.sess?.uid,email:s.user?.email||this.sess?.email,url:SUPA_URL};sv(LKEY+'-sess',this.sess)},
  async fresh(){if(!this.sess)throw new Error('还没登录');if(this.sess.expires_at-90>Date.now()/1000)return;
   try{this.keep(await this.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:this.sess.refresh_token})},false))}
   catch(e){if(e.status===400||e.status===401){this.signOut(true);const x=new Error('登录已过期，请重新登录');x.status=401;throw x}throw e}},

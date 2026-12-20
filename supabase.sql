@@ -1,5 +1,5 @@
 -- MAOL 决赛冲刺 sync table. Paste all of this into Supabase > SQL Editor > New query, then Run.
--- It lives next to 45/space's "docs" table in the same project but is a separate table, so the two apps never mix.
+-- Run it in the MAOL Supabase project (fvgefiysubszmpdyvlxj). The table is docs_maol.
 -- Each row is one saved item (a problem's score, a day's tick, a mistake). Every user only sees their own rows.
 
 create table if not exists public.docs_maol (
