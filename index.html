@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAOL 决赛冲刺</title>
+<meta name="claude:search" content="A study tracker for the Finnish MAOL upper-secondary mathematics competition final. It lists past final papers from 2009 to 2025 with every problem tagged by topic, a day-by-day revision schedule, scores for each problem, a topic strength chart and a mistake notebook with what went wrong and the key idea. Looks like a bold red and black study planner with a countdown.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<style>
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/sofia-sans-condensed.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/sofia-sans-condensed-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/sofia-sans-condensed-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/instrument-sans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/instrument-sans-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ece8);--mute:light-dark(#6b6461,#a8a09c);--line:light-dark(#e6e1de,#2e2522);--card:light-dark(#faf8f7,#1b1411);--acc:#ff4a1c;--nt:#ff4a1c;--al:#2f6bff;--ge:#13a36b;--co:#b04ae0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","PingFang SC",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:30px;margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+a{color:inherit}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:13px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--acc);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding-top:36px;padding-bottom:36px;position:relative;z-index:1}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero p{max-width:60ch;margin:12px 0 0}
+.count{font-size:clamp(90px,16vw,190px);line-height:.85}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
+.kpis div{min-width:90px}.kpis b{display:block;font:800 34px/1 "Sofia Sans Condensed",sans-serif}
+.today{background:#120d0b;color:#f3ece8;border-radius:14px;padding:20px;align-self:start}
+.today h3{margin:0 0 6px;font:800 24px/1.1 "Sofia Sans Condensed",sans-serif}
+.today .tag{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;margin-bottom:8px}
+.today ul{margin:8px 0 0;padding-left:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+#sync{font-size:13px;opacity:.85;margin-top:10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>MAOL 决赛冲刺</h1>
+   <p>决赛 1 月 15–16 日。5 道证明题，3 小时，不能用计算器，每题写在单独一页。下面是 2009–2019 和 2025 年的全部决赛题、每题考点和每天的安排。做完一题就在下面打分，进度和薄弱考点会自动更新。</p>
+   <div class="kpis">
+    <div><span class="count big" id="days">–</span><span>天</span></div>
+   </div>
+   <div class="kpis">
+    <div><b id="k-done">0/60</b><span class="small">题已做</span></div>
+    <div><b id="k-avg">–</b><span class="small">平均分（满分 6）</span></div>
+    <div><b id="k-redo">0</b><span class="small">待重做</span></div>
+    <div><b id="k-weak">–</b><span class="small">当前最弱</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="today" id="today"></div>
+   <div class="row"><button class="btn ghost" id="bkOpen" type="button">同步与备份</button><span id="inst" hidden><button class="btn ghost" id="instb" type="button"></button></span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.topic{background:var(--card);border-radius:12px;padding:16px;border-top:6px solid var(--c)}
+.topic h3{margin:0;font:800 24px/1.1 "Sofia Sans Condensed",sans-serif}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--c);width:0}
+.topic .big{font-size:36px}
+.topic ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.topic.weak{outline:3px solid var(--acc)}
+@media(max-width:820px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section><div class="wrap">
+ <h2>四大考点，你现在的水平</h2>
+ <p class="mute">按你打的分算平均分。红框是做过两题以上、平均分最低的那一块，复习日先补它。下面列的是决赛反复用到的工具。</p>
+ <div class="topics" id="topics"></div>
+</div></section>
+
+<style>
+.plan{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:var(--card)}
+.day.mock{border-left:6px solid var(--acc)}
+.day.rev{border-left:6px solid var(--mute)}
+.day.now{outline:3px solid var(--acc)}
+.day.past:not(.ok){opacity:.6}
+.day.ok .lab{text-decoration:line-through;color:var(--mute)}
+.day label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-size:14px}
+.day input{width:22px;height:22px;accent-color:var(--acc)}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr) auto}.day .d{grid-column:1/-1;font-weight:600}}
+</style>
+<section><div class="wrap">
+ <h2>每日安排</h2>
+ <p class="mute">按年份从旧到新做，2025 年那套最新，留到最后当正式彩排。红色是限时 3 小时的整套模拟。灰色是复盘日：对照官方解答，重做低于 4 分的题，再补当前最弱的考点。2020–2024 年的决赛题没有公开。</p>
+ <div class="plan" id="plan"></div>
+</div></section>
+
+<style>
+.papers{display:grid;gap:12px}
+details.paper{background:var(--card);border-radius:12px;padding:0 16px}
+details.paper summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:56px;cursor:pointer;list-style:none}
+details.paper summary::-webkit-details-marker{display:none}
+.yr{font:800 28px/1 "Sofia Sans Condensed",sans-serif}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dots i{width:14px;height:14px;border-radius:4px;background:var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}
+.links a{font-size:14px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.q{display:grid;grid-template-columns:34px minmax(0,1fr) 230px;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.q .n{font:800 26px/1 "Sofia Sans Condensed",sans-serif}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;color:#fff;margin-right:6px;background:var(--c)}
+.q p{margin:4px 0}
+.hint{font-size:14px}.hint summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
+.ctl{display:grid;gap:6px}
+.ctl select,.ctl input[type=text],.fm select,.fm input,.fm textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:32px;cursor:pointer}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+@media(max-width:700px){.q{grid-template-columns:34px minmax(0,1fr)}.q .ctl{grid-column:1/-1}}
+</style>
+<section><div class="wrap">
+ <h2>历年决赛真题 · 逐题考点</h2>
+ <p class="mute">点年份展开。“题目”和“解答”链接到官方 PDF（芬兰语）。提示默认收起，卡住 15 分钟以上再看。做完把解答拍照发给 Claude，分数和错题本由 Claude 填，你自己也可以改。低于 4 分的题会自动进待重做清单。</p>
+ <details class="hint" style="margin-bottom:14px"><summary>评分标准（0–6 分）</summary>
+ <p><b>6</b> 完整正确，每一步都有理由　<b>5</b> 结构完整，只有小瑕疵（漏了一个显然的情况、笔误）　<b>4</b> 主要思路对，但有一处需要补的论证缺口　<b>3</b> 答案对但论证明显不足，或关键步骤只做到一半　<b>2</b> 有实质进展（找到正确的转化或关键引理）　<b>1</b> 有用的观察、小情况验证　<b>0</b> 没有实质内容</p>
+ <p class="small mute">MAOL 没有公开决赛的评分细则，这是奥赛常用的 7 档分法，可能和实际评分有出入。</p></details>
+ <div class="papers" id="papers"></div>
+</div></section>
+
+<style>
+.redo{display:grid;gap:8px}
+.redo div{background:var(--card);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<section><div class="wrap">
+ <h2>待重做清单</h2>
+ <p class="mute">复盘日先清这张单子：合上解答，从头重写一遍完整证明。</p>
+ <div class="redo" id="redo"><p class="mute">还没有题，做完第一套就会出现。</p></div>
+</div></section>
+
+<style>
+.book{display:grid;gap:12px}
+.mis{background:var(--card);border-radius:12px;padding:16px;border-left:6px solid var(--c)}
+.mis h3{margin:0 0 6px;font:800 22px/1.1 "Sofia Sans Condensed",sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mis dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;margin:8px 0}
+.mis dt{color:var(--mute);font-size:14px}.mis dd{margin:0}
+.mis.ok{opacity:.55}
+.mis label{display:inline-flex;gap:6px;align-items:center;min-height:44px;cursor:pointer;font-size:14px}
+.mis input{width:20px;height:20px;accent-color:var(--acc)}
+.mis .del{margin-left:auto;background:none;border:0;color:var(--mute);font-size:14px;min-height:44px;cursor:pointer;text-decoration:underline}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.types span{background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px}
+.types b{color:var(--acc)}
+.fm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 14px}
+.fm .w{grid-column:1/-1}
+.fm textarea{min-height:64px;padding:8px 10px;resize:vertical}
+@media(max-width:600px){.mis dl{grid-template-columns:minmax(0,1fr)}.fm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="wrap">
+ <h2>错题本</h2>
+ <p class="mute">Claude 每批改一题，就在这里记一条：错在哪、关键思路是什么、下次怎么避免。合上解答重写一遍完整证明后，勾上“已重写”。</p>
+ <div class="types" id="types"></div>
+ <details class="hint" id="addm" style="margin-bottom:10px"><summary>＋ 自己记一条（没有 Claude 时用）</summary>
+  <form class="fm" id="mform">
+   <select id="mY" aria-label="年份"></select>
+   <select id="mN" aria-label="题号"><option value="1">第 1 题</option><option value="2">第 2 题</option><option value="3">第 3 题</option><option value="4">第 4 题</option><option value="5">第 5 题</option></select>
+   <select id="mS" aria-label="得分"><option value="6">6 分</option><option value="5">5 分</option><option value="4">4 分</option><option value="3" selected>3 分</option><option value="2">2 分</option><option value="1">1 分</option><option value="0">0 分</option></select>
+   <input class="w" id="mT" type="text" placeholder="错误类型（例如：论证缺口、漏情况、计算错）" aria-label="错误类型">
+   <textarea class="w" id="mI" placeholder="问题在哪" aria-label="问题在哪"></textarea>
+   <textarea class="w" id="mK" placeholder="关键思路" aria-label="关键思路"></textarea>
+   <input class="w" id="mF" type="text" placeholder="下次注意" aria-label="下次注意">
+   <div class="w"><button class="btn" type="submit">记下来</button></div>
+  </form>
+ </details>
+ <div class="book" id="book"><p class="mute">还没有记录。做完一题把解答发给 Claude 批改。</p></div>
+ <p class="small mute" style="margin-top:30px">题目来源：MAOL 的 matematiikkakilpailut.fi/MAOL 页面。考点是根据题目和官方解答整理的。</p>
+</div></section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(18,13,11,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow-y:auto}
+.sheet .in{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px;width:100%;max-width:560px;border-top:8px solid var(--acc)}
+.sheet h2{font-size:28px;margin:0}
+.sheet h3{margin:22px 0 4px;font:800 22px/1.1 "Sofia Sans Condensed",sans-serif}
+.sheet p{margin:4px 0}
+.sheet .grid{display:grid;gap:8px;margin-top:10px}
+.sheet input[type=email],.sheet input[type=password],.sheet textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+.sheet textarea{min-height:90px;padding:8px 10px;margin-top:8px;font-size:13px;resize:vertical}
+.sheet input[type=file]{margin-top:10px;font-size:14px;max-width:100%}
+.sheet .btn.ghost{color:var(--ink)}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#120d0b;color:#f3ece8;padding:10px 16px;border-radius:10px;z-index:60;font-size:14px;max-width:calc(100% - 28px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+</style>
+<div class="sheet" id="bkSheet" role="dialog" aria-modal="true" aria-labelledby="bkH" hidden>
+ <div class="in">
+  <div class="top"><h2 id="bkH">同步与备份</h2><button class="btn ghost" type="button" id="bkClose">关闭</button></div>
+  <p class="small mute" id="bkMode" style="margin-top:10px"></p>
+  <div id="syncBox" hidden>
+   <h3>多设备同步</h3>
+   <p class="small mute" id="syStatus"></p>
+   <div id="syIn" class="grid"><input id="syEmail" type="email" autocomplete="username" placeholder="邮箱" aria-label="邮箱"><input id="syPass" type="password" autocomplete="current-password" placeholder="密码（至少 6 位）" aria-label="密码">
+    <div class="row" style="margin-top:0"><button type="button" class="btn" id="sySign">登录</button><button type="button" class="btn ghost" id="syNew">注册新账号</button></div></div>
+   <div id="syOut" class="row" hidden><button type="button" class="btn" id="syNow">立即同步</button><button type="button" class="btn ghost" id="syBye">退出登录</button></div>
+   <p class="small" id="syMsg" style="margin-top:8px"></p>
+  </div>
+  <h3>保存一份</h3>
+  <p class="small mute">全部数据：每题得分和笔记、每日安排的勾选、错题本。</p>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn" id="bkDown">下载备份</button><button type="button" class="btn ghost" id="bkCopy">复制为文本</button></div>
+  <h3>导入一份</h3>
+  <p class="small mute">选备份文件，或者粘贴备份文本。每一条以更新的那份为准，不会删除任何东西。</p>
+  <input type="file" id="bkFile" accept=".json,application/json,text/plain" aria-label="备份文件">
+  <textarea id="bkText" placeholder="……或者把备份文本粘贴到这里" aria-label="备份文本"></textarea>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="bkGo">导入</button><span class="small" id="bkMsg"></span></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+{
+const T={NT:{n:'数论',c:'var(--nt)',tools:['整除与 a−b | P(a)−P(b)','勒让德公式、p 进赋值','丢番图方程：因式分解、模分析','模周期、中国剩余定理']},
+AL:{n:'代数',c:'var(--al)',tools:['对称多项式、韦达定理','根式方程和不等式：平方前先查符号','AM-GM、配方','共轭数取整']},
+GE:{n:'几何',c:'var(--ge)',tools:['圆周角、四点共圆','相似三角形、角平分线定理','余弦定理、面积法','必要时用坐标硬算']},
+CO:{n:'组合',c:'var(--co)',tools:['博弈：必胜/必败态、策略偷取、配对','计数：反射原理、递推','极值：链分解、抽屉原理','图论：连通性、构造']}};
+const B='https://koesivut.matematiikkakilpailut.fi/MAOL/';
+const P=[
+[2009,'6.2.2009',[['AL','配方求最值','求 x²+y²−6x+4y 的最小值和取得最小值的点','配方'],['NT','整系数多项式','整系数 P，P(3)=4、P(4)=3，问有多少整数 x 使 P(x)=x','a−b 整除 P(a)−P(b)，对 x−3 和 x−4 各用一次'],['GE','圆、切线与弦','两圆互不相交，各自圆心向另一圆作切线，证明截出的弦相等','相似直角三角形'],['AL','面积不等式','两个矩形各分成四块，已知部分面积的大小关系，证明左边总面积不超过右边','把边长设出来，面积写成乘积'],['CO','染色与等差数列','证明 {1,2,3,4} 中的公差足以让任何二染色出现同色三项等差列，且真子集都不行','从 0 附近的颜色出发分情况；反例用周期染色']]],
+[2010,'29.1.2010',[['GE','中线长','直角三角形：三条中线的平方和等于三边平方和的 3/4','中线长公式或坐标'],['NT','约数个数、勒让德','求最小 n 使 n! 至少有 2010 个正约数','d(n)=∏(e+1)，用勒让德公式求各素数指数'],['NT','整系数多项式','整系数 P 以 1997 和 2010 为根，|P(2005)|<10，求 P(2005)','a−b | P(a)−P(b)，对两个根各用一次'],['CO','图论构造','偶数 n 支队单循环赛可排成 n−1 轮，每轮每队恰赛一场','一队放中心，其余排成圆圈轮转'],['GE','凸性','集合 S 从三角形三个顶点都可见，则从三角形内每点都可见','凸组合；从三角形内一点看过去的线段']]],
+[2011,'4.2.2011',[['GE','相似与面积比','正三角形内接于圆，平行线把它分成面积相等的两部分，求小三角形内切圆与原圆面积比','面积比 = 相似比的平方'],['NT','整数不等式','求满足 x⁴−12x²+x²y²+30≤0 的全部整数对','提出 x²，界定 x 和 y 的范围后枚举'],['GE','角度比较','等腰三角形底边三等分点 D、E，证明 ∠BAD < ∠DAE','正弦定理或反射构造'],['NT','数字和、模 9','证明存在完全平方数的数字和为 2011','先查模 9 是否可行，再构造'],['CO','博弈','从 {0,…,10} 轮流取数，建造者凑出 4 项等差数列即胜，判断谁有必胜策略','找配对策略']]],
+[2012,'3.2.2012',[['GE','圆中内接正方形','弦把圆分成两部分，各放一个正方形，边长比 5:9，求弦长与半径之比','坐标，圆心放原点'],['AL','有理式恒等变形','两个有理式相等时，证明它们都等于 x+y+z','通分后因式分解'],['NT','整除','证明 (k−1)² 整除 k^(k−1)−1','k^(k−1)−1=(k−1)(…)，再看第二个因子模 k−1'],['CO','二项式系数不等式','证明 C(n,1)+…+C(n,k) ≤ n^k','C(n,j) ≤ n^j/j!，或对 k 归纳'],['NT','迭代构造','Collatz 型函数 f，证明存在 x 使 f 迭代 40 次后大于 2012x','让每一步都走奇数分支：x = 2^m·t − 1']]],
+[2013,'1.2.2013',[['AL','整系数三次多项式','f(x)=x³+ax²+bx+c，a、b、c 互不相同且非零，f(a)=a³、f(b)=b³，求系数','代入后得到关于 a、b 的方程组，分解'],['CO','最优化','用 7 天票和 30 天票覆盖 1096 天，求最低花费','比较单日价，再处理余数'],['GE','圆、角平分线','AB 是单位圆直径，AC:CB=3:4，∠ABC 的平分线交圆于 D，求 AD','直径所对角为直角，用半角公式'],['CO','极值集合','{1,…,50} 中不含 {x,3x} 对的最大子集，以及这样的子集有几个','按 x,3x,9x,27x 分链，每条链隔一个取'],['NT','素数丢番图','求所有 2mp²+1=q⁵ 的解（p、q 为素数）','q⁵−1=(q−1)(q⁴+q³+q²+q+1)，讨论 p 整除哪个因子']]],
+[2014,'31.1.2014',[['AL','对称多项式','x+y+z=13，xyz=72，倒数和为 3/4，求 x²+y²+z²','倒数和 = e₂/e₃'],['GE','外心、共圆','锐角三角形外心 M，过 A、B、M 的圆交 BC、AC 于 P、Q，证明 CM ⊥ PQ','角度追踪；C 处切线与 CM 垂直'],['CO','格路计数','从 P 到 Q 不碰直线 y=x 的单调格路条数','反射原理'],['NT','丢番图、勾股数','奇数半径 r 的圆过 (p^m, q^n)，p、q 为素数，求 r','奇偶性说明其中一个是 2，再用平方差分解'],['NT','平方和极值','和为 2014 的互不相同正整数，平方和最小是多少','调整法：数越连续越小']]],
+[2015,'30.1.2015',[['AL','根式方程','解 √(1+√(1+x)) = 3−√x','单调性或换元'],['GE','立体几何','正四棱锥中三角形 BDF 是正三角形，求体积','坐标，把高设成未知数'],['NT','勒让德公式','求最大的 k 使 12^k 整除 120!','分别算 120! 中 2 和 3 的指数'],['CO','网格染色计数','n×n 网格，每个 2×2 方块恰好两黑两白，有多少种染法','看第一行是否黑白交替，分两种情况'],['CO','概率与期望','10 题选择题，答对 +1 答错 −1，至少 7 分及格，该答几题','比较不同题数下的及格概率']]],
+[2016,'22.1.2016',[['AL','三角形边长方程','哪些三角形满足 (c²−a²)/b + (b²−c²)/a = b−a','通分后因式分解'],['NT','进制、三角形数','证明九进制全是 1 的数是三角形数','写成 (9^k−1)/8，对应 n=(3^k−1)/2'],['GE','高线垂足','从一条高的垂足向另两边作垂线，证明 PQ 的长度与选哪条高无关','四点共圆，把 PQ 写成对称式'],['NT','丢番图计数','(4a−b)(4b−a)=1770n 有多少正整数解','两因子之和为 3(a+b)，用模 3 和模 5 分析'],['CO','图论','铁路网与“飞毯网”互为补图，证明飞毯网不连通','对城市数归纳']]],
+[2017,'20.1.2017',[['NT','带余除法','m 除以 n 商 22 余 5，继续除得小数第一位 4、余数 2，求 m、n','把每一步写成等式'],['AL','对称多项式','x³+y³=2，x+y=1，求 x²+y² 和 x⁴+y⁴','x³+y³=(x+y)³−3xy(x+y)'],['NT','p 进赋值','22220038^m − 22220038^n 末尾有 8 个 0，证明 n>7','提出 a^n，另一个因子是奇数'],['CO','博弈（策略偷取）','轮流取 m 的约数并删去其倍数，取到 1 者输，证明先手必胜','策略偷取：假设后手必胜，先手先取 m'],['GE','圆、切线、共圆','切线交于 T，AX 与 BY 交于 Q，证明 A、B、Q 在以 T 为圆心的圆上','证明 TA=TQ，角度追踪']]],
+[2018,'19.1.2018',[['NT','整除','两人钱数的两条条件，求所有可能的正整数 n','消元后得 3y−13 整除 40，再用模 3'],['GE','角平分线长','用三边表示三条角平分线的长','角平分线定理加余弦定理'],['GE','圆、弦中点','两弦交于 M，M 又是第三条弦 PQ 的中点，证明 M 是 XY 的中点','蝴蝶定理；相似三角形和圆内接四边形'],['CO','博弈（必胜/必败态）','每步可取 1 到 f(m) 颗石子，f(m) 是 m 的最大素因子，证明存在先手必败的 n','从小到大标必胜/必败态，最小是 n=16'],['NT','丢番图','解 x^2018 − y^2018 = (xy)^2017（非负整数）','比较 x、y 大小，再比较素因子的指数']]],
+[2019,'18.1.2019',[['AL','根式不等式','解 0<x≤1 时的嵌套根式不等式','移项，确认两边非负后平方，再找三次式的有理根'],['NT','共轭取整','证明 (2+√5)^2019 的整数部分不是素数','(2+√5)^n + (2−√5)^n 是偶整数'],['GE','圆、垂心','AB 为直径的圆内接四边形，G 是 FH 中点，证明 E 是 GH 中点','泰勒斯定理、垂心、相似，|HG|²=|HA|·|HB|'],['NT','模周期','对哪些 m，数列 n^n+(n−1)^(n+1) 模 m 最终周期','中国剩余定理归结到素数幂，用欧拉函数'],['CO','信息编码','两个学生各用一个手势，判断谁的苹果多','定义迭代函数，按迭代次数模 3 来编码']]],
+[2025,'2025',[['GE','高线与面积不等式','三角形面积为 1/2，a、b、c 是三条高：(1) abc 可以任意小；(2) 证明 abc 总小于 1','高 ≤ 相邻两边；边 × 对应高 = 1，三式相乘'],['AL','函数方程','求所有满足 f(y·f(x)) = (y+1)/y − 1/(y(x+1)) 的函数','代入 x=1，设 f(1)=a，再代回求 a'],['CO','翻转与不变量','N×N 全白棋盘，每次翻转一个 T 形五格，N 满足什么条件时能全部翻黑','能做到就构造 2×2、3×3 块；不能做到就按列三染色，找奇偶不变量'],['NT','丢番图方程','(20+25)²=2025，求 (x+y)² = 100x+y 的全部正整数解','看成 x 的二次方程，判别式 2500−99y 必须是完全平方'],['GE','内切圆、垂心、共圆','AB>AC，内切圆切点 D、E，BE 再交内切圆于 K，AL⊥BE，H 是 △KML 的垂心，证明 ∠AHK=90° 且 ∠LKA=∠MKD','先证 H、D、K 共线，再找两组四点共圆']]]
+];
+const S=[
+['2026-12-16','rev','热身：2016 年第 1、2 题，不限时',['先熟悉芬兰语题面，把常用词记下来','把每题的完整证明写在单独一页']],
+['2026-12-17','mock','整套模拟：2009',['计时 3 小时，不用计算器','前 15 分钟把 5 题都读一遍再动笔'],2009],
+['2026-12-18','rev','复盘 2009',['对照解答，给每题打分','低于 4 分的题合上解答重写']],
+['2026-12-19','mock','整套模拟：2010',['计时 3 小时'],2010],
+['2026-12-20','rev','复盘 2010，加专题：整系数多项式',['2009/2 和 2010/3 是同一个技巧，对比着看']],
+['2026-12-22','mock','整套模拟：2011',['计时 3 小时'],2011],
+['2026-12-23','rev','复盘 2011，加专题：最弱考点',['看上面红框是哪一块']],
+['2026-12-26','mock','整套模拟：2012',['圣诞休息后回到状态'],2012],
+['2026-12-27','rev','复盘 2012，加专题：圆与共圆',['重做 2009/3 和 2014/2 的角度追踪']],
+['2026-12-29','mock','整套模拟：2013',['计时 3 小时'],2013],
+['2026-12-30','rev','复盘 2013，加专题：素数丢番图',['因式分解 + 讨论素数整除哪个因子']],
+['2027-01-02','mock','整套模拟：2014',['新年后第一套'],2014],
+['2027-01-03','mock','整套模拟：2015',['连续两天，练耐力'],2015],
+['2027-01-04','rev','复盘 2014 和 2015，加专题：博弈与计数',['必胜/必败态、反射原理']],
+['2027-01-06','mock','整套模拟：2016',['计时 3 小时'],2016],
+['2027-01-08','mock','整套模拟：2017',['计时 3 小时'],2017],
+['2027-01-10','mock','整套模拟：2018',['计时 3 小时'],2018],
+['2027-01-11','rev','复盘 2016–2018，清待重做清单',['只重做，不学新东西']],
+['2027-01-12','mock','整套模拟：2019',['计时 3 小时'],2019],
+['2027-01-13','mock','正式彩排：2025',['和决赛同一时间开始','2025 年是最新的一套，最接近今年风格'],2025],
+['2027-01-14','rev','轻松回顾，早点睡',['翻一遍待重做清单和每块的常用工具','准备好笔、尺、圆规']]
+];
+/* st.q = probs, st.d = days, st.m = mistakes; each maps doc id → the stored doc */
+const st={q:{},d:{},m:{}};let db=null,LOCAL=false,dls=null,loaded=false;
+const COLS={probs:'q',days:'d',mistakes:'m'};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();const today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const tc=k=>T[k]?T[k].c:'var(--mute)',tn=k=>T[k]?T[k].n:'待标';
+const dayOk=k=>{const v=st.d[k];return v===true||!!(v&&v.ok)};
+let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},3200)}
+
+/* claude.ai keeps a quick copy in localStorage('maol') so the page paints before the db answers */
+const OLD='maol';
+const readOld=()=>{try{return JSON.parse(localStorage.getItem(OLD)||'null')}catch(e){return null}};
+function local(){if(LOCAL)return;try{localStorage.setItem(OLD,JSON.stringify(st))}catch(e){}}
+
+function stats(){
+ let done=0,sum=0,redo=0;const t={};for(const k in T)t[k]={n:0,s:0,tot:0};
+ for(const [y,,qs] of P)qs.forEach((q,i)=>{const r=st.q[y+'-'+(i+1)]||{};if(t[q[0]])t[q[0]].tot++;
+  if(r.s!=null&&r.s!==''){done++;sum+=+r.s;if(t[q[0]]){t[q[0]].n++;t[q[0]].s+=+r.s}}
+  if(r.r||(r.s!=null&&r.s!==''&&+r.s<4))redo++});
+ let weak=null,wv=9;for(const k in t)if(t[k].n>=2&&t[k].s/t[k].n<wv){wv=t[k].s/t[k].n;weak=k}
+ return {done,avg:done?sum/done:null,redo,t,weak}
+}
+function renderTop(){
+ const d=Math.ceil((new Date(2027,0,15)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ $('#days').textContent=Math.max(d,0);
+ const s=stats();
+ $('#k-done').textContent=s.done+'/60';$('#k-avg').textContent=s.avg==null?'–':s.avg.toFixed(1);
+ $('#k-redo').textContent=s.redo;$('#k-weak').textContent=s.weak?T[s.weak].n:'–';
+ $('#topics').innerHTML=Object.entries(T).map(([k,v])=>{const x=s.t[k],a=x.n?x.s/x.n:0;
+  return `<div class="topic${s.weak===k?' weak':''}" style="--c:${v.c}"><h3>${v.n}</h3><div class="small mute">共 ${x.tot} 题 · 已做 ${x.n}</div><div class="bar"><i style="width:${a/6*100}%"></i></div><div><span class="big">${x.n?a.toFixed(1):'–'}</span><span class="mute small"> / 6</span></div><ul>${v.tools.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('');
+ const rd=[];for(const [y,,qs] of P)qs.forEach((q,i)=>{const id=y+'-'+(i+1),r=st.q[id]||{};if(r.r||(r.s!=null&&r.s!==''&&+r.s<4))rd.push(`<div><span class="chip" style="--c:${tc(q[0])}">${tn(q[0])}</span><b>${y} 第 ${i+1} 题</b><span class="mute">${esc(q[1])} · ${r.s!=null&&r.s!==''?esc(r.s)+' 分':'已标重做'}</span>${r.n?`<span class="small">“${esc(r.n)}”</span>`:''}</div>`)});
+ $('#redo').innerHTML=rd.length?rd.join(''):'<p class="mute">还没有题，做完第一套就会出现。</p>';
+ for(const [y,,qs] of P){const el=document.getElementById('dots'+y);if(el)el.innerHTML=qs.map((q,i)=>{const r=st.q[y+'-'+(i+1)]||{};const v=r.s;return `<i title="第${i+1}题" style="background:${v==null||v===''?'var(--line)':+v>=4?'var(--ge)':+v>=1?'#f5a524':'var(--acc)'}"></i>`}).join('')}
+ renderToday();
+}
+function renderToday(){
+ let i=S.findIndex(x=>x[0]>=today);const s=i<0?null:S[i];
+ if(!s){$('#today').innerHTML='<h3>决赛加油！</h3><div id="sync"></div>';setSync();return}
+ const isT=s[0]===today;
+ $('#today').innerHTML=`<span class="tag">${isT?'今天':'下一项 · '+s[0].slice(5)}</span><h3>${esc(s[2])}</h3><ul>${s[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s[4]?`<div class="row"><a class="btn" href="${B}${s[4]}/lukm${s[4]}.pdf">打开题目</a><a class="btn ghost" href="#y${s[4]}">去打分</a></div>`:''}<div id="sync"></div>`;
+ setSync();
+}
+function setSync(){const el=$('#sync');if(!el)return;
+ el.textContent=!LOCAL?(db?'进度已同步到云端':'进度保存在这个浏览器里'):
+  !Cloud.on()?'本地模式 · 进度保存在这个设备上':Cloud.state==='syncing'?'正在同步……':Cloud.state==='ok'?`已同步 ${hm(Cloud.lastOk)}`:Cloud.state==='auth'?'需要重新登录才能同步':Cloud.state==='off'?'离线 · 改动先存在这个设备上':'同步已开启'}
+function renderPlan(){
+ $('#plan').innerHTML=S.map((s,i)=>{const ok=dayOk(s[0]);return `<div class="day ${s[1]}${s[0]===today?' now':''}${s[0]<today?' past':''}${ok?' ok':''}" id="d${i}"><span class="d">${s[0].slice(5).replace('-','月')}日</span><span class="lab">${esc(s[2])}</span><label><input type="checkbox" data-day="${s[0]}"${ok?' checked':''}>完成</label></div>`}).join('');
+}
+let papersDirty=false;
+function renderPapers(){
+ const ae=document.activeElement;
+ if(ae&&ae.dataset&&ae.dataset.q&&$('#papers').contains(ae)){papersDirty=true;return}
+ papersDirty=false;
+ const open=new Set([...document.querySelectorAll('details.paper[open]')].map(x=>x.id));
+ $('#papers').innerHTML=P.map(([y,dt,qs])=>`<details class="paper" id="y${y}"${open.has('y'+y)?' open':''}><summary><span class="yr">${y}</span><span class="mute small">${dt}</span><span>${[...new Set(qs.map(q=>q[0]))].map(k=>`<span class="chip" style="--c:${tc(k)}">${tn(k)}</span>`).join('')}</span><span class="dots" id="dots${y}"></span></summary>
+ <div class="links">${y===2025?`<a href="https://matematiikkakilpailut.fi/MAOL/">题目和解答（官方页面）</a>`:`<a href="${B}${y}/lukm${y}.pdf">题目 PDF</a><a href="${B}${y}/lukm${y}r.pdf">解答 PDF</a><a href="https://matematiikkakilpailut.fi/MAOL/">官方页面（备用链接）</a>`}</div>
+ ${qs.map((q,i)=>{const id=y+'-'+(i+1),r=st.q[id]||{};return `<div class="q"><span class="n">${i+1}</span><div><span class="chip" style="--c:${tc(q[0])}">${tn(q[0])}</span><b>${esc(q[1])}</b><p>${esc(q[2])}</p>${q[3]?`<details class="hint"><summary>提示（卡住 15 分钟再看）</summary>${esc(q[3])}</details>`:''}</div>
+ <div class="ctl"><select data-q="${id}" data-f="s" aria-label="${y} 第 ${i+1} 题得分"><option value="">未做</option>${[6,5,4,3,2,1,0].map(v=>`<option value="${v}"${String(r.s)===String(v)?' selected':''}>${v} 分</option>`).join('')}</select>
+ <input type="text" data-q="${id}" data-f="n" placeholder="卡在哪 / 学到了什么" value="${esc(r.n)}" aria-label="笔记">
+ <label><input type="checkbox" data-q="${id}" data-f="r"${r.r?' checked':''}>标记重做</label></div></div>`}).join('')}</details>`).join('');
+}
+document.addEventListener('focusout',e=>{if(papersDirty&&e.target.dataset&&e.target.dataset.q)setTimeout(()=>{if(papersDirty){renderPapers();renderTop()}},0)});
+function renderBook(){
+ const ms=Object.entries(st.m).map(([id,v])=>({id,...v})).sort((a,b)=>(b.t||0)-(a.t||0));
+ const cnt={};ms.forEach(m=>{if(m.type)cnt[m.type]=(cnt[m.type]||0)+1});
+ $('#types').innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${esc(k)} <b>${v}</b></span>`).join('');
+ if(!ms.length){$('#book').innerHTML=`<p class="mute">还没有记录。${LOCAL?'现在是本地模式，可以用上面的“自己记一条”。':'做完一题把解答发给 Claude 批改。'}</p>`;return}
+ $('#book').innerHTML=ms.map(m=>{const q=(P.find(p=>p[0]==m.y)||[,,[]])[2][(m.n||1)-1]||[];
+  return `<div class="mis${m.done?' ok':''}" style="--c:${tc(q[0])}"><h3><span class="chip" style="--c:${tc(q[0])}">${tn(q[0])}</span>${esc(m.y)} 第 ${esc(m.n)} 题 · ${esc(m.score)} 分<span class="small mute">${esc(m.date||'')}</span></h3>
+  <dl>${m.type?`<dt>错误类型</dt><dd>${esc(m.type)}</dd>`:''}${m.issue?`<dt>问题在哪</dt><dd>${esc(m.issue)}</dd>`:''}${m.idea?`<dt>关键思路</dt><dd>${esc(m.idea)}</dd>`:''}${m.fix?`<dt>下次注意</dt><dd>${esc(m.fix)}</dd>`:''}</dl>
+  <div style="display:flex;flex-wrap:wrap;align-items:center"><label><input type="checkbox" data-m="${esc(m.id)}"${m.done?' checked':''}>已重写</label><button type="button" class="del" data-del="${esc(m.id)}">删除</button></div></div>`}).join('');
+}
+function renderAll(){renderPlan();renderPapers();renderTop();renderBook()}
+
+async function save(col,id,val){val.updated=Date.now();local();if(!db)return;
+ try{await db.doc(col+'/'+id).set(val)}catch(e){toast('没存上：'+(e&&e.message||'请再试一次'))}}
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.m){const id=t.dataset.m;const v={...(st.m[id]||{}),done:t.checked};st.m[id]=v;t.closest('.mis').classList.toggle('ok',t.checked);save('mistakes',id,v);return}
+ if(t.dataset.day){const k=t.dataset.day;const v={ok:t.checked};st.d[k]=v;t.closest('.day').classList.toggle('ok',t.checked);save('days',k,v);return}
+ if(t.dataset.q){const id=t.dataset.q,f=t.dataset.f,r={...(st.q[id]||{})};r[f]=f==='r'?t.checked:(f==='s'?(t.value===''?null:+t.value):t.value);r.t=Date.now();st.q[id]=r;save('probs',id,r);renderTop()}
+});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del,m=st.m[id];
+ if(!m||!confirm(`删除 ${m.y} 第 ${m.n} 题这条错题记录？`))return;
+ delete st.m[id];local();renderBook();
+ if(db)try{await db.doc('mistakes/'+id).delete()}catch(e){toast('没删掉：'+(e&&e.message||'请再试一次'))}});
+$('#mY').innerHTML=P.map(p=>`<option value="${p[0]}">${p[0]}</option>`).join('');
+$('#mform').addEventListener('submit',e=>{e.preventDefault();
+ const v={y:+$('#mY').value,n:+$('#mN').value,score:+$('#mS').value,type:$('#mT').value.trim(),issue:$('#mI').value.trim(),idea:$('#mK').value.trim(),fix:$('#mF').value.trim(),date:today,t:Date.now(),done:false};
+ if(!v.type&&!v.issue&&!v.idea&&!v.fix){toast('至少写一项：错误类型、问题、思路或下次注意');return}
+ const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);st.m[id]=v;save('mistakes',id,v);renderBook();
+ for(const k of ['#mT','#mI','#mK','#mF'])$(k).value='';toast('已记进错题本')});
+
+{const l=readOld();if(l){Object.assign(st.q,l.q||{});for(const [k,v] of Object.entries(l.d||{}))st.d[k]=v===true||v===false?{ok:v}:v;Object.assign(st.m,l.m||{})}}
+renderAll();
+
+function icon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+ x.fillStyle='#ff4a1c';x.fillRect(0,0,256,256);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+ x.font='800 150px "Sofia Sans Condensed",sans-serif';x.fillText('Σ',128,118);x.font='800 46px "Sofia Sans Condensed",sans-serif';x.fillText('MAOL',128,214);return c.toDataURL('image/png')}
+(async()=>{
+ if(!window.claude||!claude.use)return;
+ let dk=null;try{dk=await claude.use('desktop')}catch(e){}
+ if(!dk)return;
+ if(dk.app){
+  try{await document.fonts.ready}catch(e){}
+  dk.app.dock.setIcon(icon()).catch(()=>{});
+  dk.app.dock.setBadge($('#days').textContent+'天').catch(()=>{});
+  return;
+ }
+ const box=$('#inst'),b=$('#instb');
+ const offer=s=>{if(s==='opened'||s==='cancelled')return;const open=s==='installed'&&dk.install.open;
+  if(open||s==='available'){box.hidden=false;b.textContent=open?'打开桌面应用':'安装到桌面';b.onclick=()=>dk.install[open?'open':'request']().then(offer,()=>{})}else box.hidden=true};
+ try{offer(await dk.install.state())}catch(e){}
+})();
+
+/* ---------- local mode: outside claude.ai, data lives in this browser ---------- */
+const LKEY='maol-final-local-v1';
+const SUPA_URL='https://cavpmxohtfmlpwhzqdhg.supabase.co',SUPA_KEY='sb_publishable_pcb9pG7M7HEiMERss_XuWA_QtLaXYJS';// public by design; rows are protected by RLS
+const TABLE='docs_maol';
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let LDB=null;
+function localDB(){
+ let store=ld(LKEY,{}),meta=ld(LKEY+'-meta',{}),out=ld(LKEY+'-out',{});
+ const subs=new Set(),clone=v=>v==null?v:JSON.parse(JSON.stringify(v));let q=0;
+ const fire=()=>{if(!q)q=setTimeout(()=>{q=0;for(const f of [...subs])f()},0)};
+ const persist=()=>{const ok=sv(LKEY,store)&&sv(LKEY+'-meta',meta)&&sv(LKEY+'-out',out);if(!ok)toast('这个设备存不下了，请马上下载一份备份。');fire()};
+ let lastT=0;const stamp=()=>{const t=Math.max(Date.now(),lastT+1);lastT=t;return t};
+ const touch=p=>{const t=stamp();meta[p]=t;out[p]=t;persist();Cloud.soon()};
+ addEventListener('storage',e=>{if(e.key===LKEY){store=ld(LKEY,{});meta=ld(LKEY+'-meta',{});out=ld(LKEY+'-out',{});fire()}});
+ const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+ const snap=p=>({id:p.split('/').pop(),exists:p in store,data:()=>clone(store[p]),metadata:{fromCache:false}});
+ const sub=f=>{subs.add(f);setTimeout(f,0);return()=>subs.delete(f)};
+ const docRef=p=>({id:p.split('/').pop(),path:p,
+  async set(d){store[p]=clone(d);touch(p)},async update(d){store[p]={...(store[p]||{}),...clone(d)};touch(p)},async delete(){delete store[p];touch(p)},
+  async get(){return snap(p)},collection:n=>colRef(p+'/'+n),onSnapshot(cb){return sub(()=>cb(snap(p)))}});
+ const colRef=p=>({path:p,doc:id=>docRef(p+'/'+(id||nid())),
+  async get(){const pre=p+'/';return{docs:Object.keys(store).filter(k=>k.startsWith(pre)&&!k.slice(pre.length).includes('/')).map(snap),metadata:{fromCache:false}}},
+  onSnapshot(cb){const pre=p+'/';return sub(()=>cb({docs:Object.keys(store).filter(k=>k.startsWith(pre)&&!k.slice(pre.length).includes('/')).map(snap),metadata:{fromCache:false}}))}});
+ LDB={
+  empty:()=>!Object.keys(store).length,
+  pending:()=>Object.keys(out).length,
+  outRows:()=>Object.entries(out).map(([p,t])=>({path:p,data:p in store?store[p]:null,deleted:!(p in store),updated:meta[p]||t,_t:t})),
+  pushed(rows){for(const r of rows)if(out[r.path]===r._t)delete out[r.path];persist()},
+  markAll(){for(const p of Object.keys(store))if(!(p in out)){const d=store[p]||{};meta[p]=meta[p]||d.updated||d.t||1;out[p]=meta[p]}persist()},
+  apply(rows){let n=0;for(const r of rows){if(r.path in out)continue;if((meta[r.path]||0)>=(r.updated||0))continue;
+   if(r.deleted){if(r.path in store){delete store[r.path];n++}}else{store[r.path]=r.data;n++}meta[r.path]=r.updated||0}if(n)persist();return n}};
+ return{collection:colRef,doc:docRef}}
+
+/* ---------- cloud sync (Supabase), only outside claude.ai ---------- */
+const Cloud={
+ cfg(){return{url:SUPA_URL.replace(/\/+$/,''),key:SUPA_KEY}},
+ sess:ld(LKEY+'-sess',null),busy:false,timer:0,state:'',lastOk:0,err:'',
+ on(){const c=this.cfg();return LOCAL&&!!(c.url&&c.key&&this.sess)},
+ async api(path,opt={},auth=true){const c=this.cfg();const h={'apikey':c.key,'Content-Type':'application/json',...(opt.headers||{})};
+  if(auth){await this.fresh();h.Authorization='Bearer '+this.sess.access_token}
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+  try{const r=await fetch(c.url+path,{...opt,headers:h,signal:ctl.signal});const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+   if(!r.ok){const e=new Error(j?.msg||j?.message||j?.error_description||j?.error||('HTTP '+r.status));e.status=r.status;throw e}return j}
+  finally{clearTimeout(to)}},
+ keep(s){if(!s?.access_token)throw new Error('服务器没有返回登录信息');this.sess={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),uid:s.user?.id||this.sess?.uid,email:s.user?.email||this.sess?.email};sv(LKEY+'-sess',this.sess)},
+ async fresh(){if(!this.sess)throw new Error('还没登录');if(this.sess.expires_at-90>Date.now()/1000)return;
+  try{this.keep(await this.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:this.sess.refresh_token})},false))}
+  catch(e){if(e.status===400||e.status===401){this.signOut(true);const x=new Error('登录已过期，请重新登录');x.status=401;throw x}throw e}},
+ async signIn(email,password,create){
+  const j=await this.api(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);
+  if(create&&!j?.access_token)return'confirm';this.keep(j);LDB?.markAll();this.state='';setSync();await this.sync();return'ok'},
+ signOut(quiet){this.sess=null;try{localStorage.removeItem(LKEY+'-sess');localStorage.removeItem(LKEY+'-cur')}catch(e){}this.state='';setSync();if(!quiet)toast('已退出登录。数据还留在这个设备上。')},
+ soon(){if(!this.on())return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.sync(),1000)},
+ async sync(){if(!this.on()||this.busy||!LDB)return;this.busy=true;this.state='syncing';setSync();
+  try{const uid=this.sess.uid;
+   for(let i=0;i<20;i++){const rows=LDB.outRows();if(!rows.length)break;const b=rows.slice(0,200);
+    await this.api(`/rest/v1/${TABLE}?on_conflict=uid,path`,{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(b.map(({_t,...r})=>({...r,uid})))});LDB.pushed(b)}
+   let cur=ld(LKEY+'-cur',''),since=cur?new Date(Date.parse(cur.replace(/(\.\d{3})\d+/,'$1'))-30000).toISOString():'';
+   for(let i=0;i<100;i++){
+    const rows=await this.api(`/rest/v1/${TABLE}?select=path,data,deleted,updated,synced_at${since?'&synced_at=gt.'+encodeURIComponent(since):''}&order=synced_at.asc&limit=1000`)||[];
+    LDB.apply(rows);if(rows.length){const last=rows[rows.length-1].synced_at;if(!cur||last>cur)cur=last;since=last}
+    if(rows.length<1000)break}
+   if(cur)sv(LKEY+'-cur',cur);this.state='ok';this.lastOk=Date.now();this.err=''}
+  catch(e){this.state=e.status===401||!this.sess?'auth':'off';this.err=e.name==='AbortError'?'服务器没有响应':(e.message||String(e))}
+  finally{this.busy=false;setSync();if(!$('#bkSheet').hidden)renderSyncBox();if(LDB?.pending()&&this.state==='ok')this.soon()}}};
+addEventListener('focus',()=>Cloud.sync());addEventListener('online',()=>Cloud.sync());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)Cloud.sync()});
+setInterval(()=>{if(!document.hidden)Cloud.sync()},20000);
+
+/* ---------- backup ---------- */
+const APP='maol-final';
+function backupData(){return{app:APP,v:1,exported:new Date().toISOString(),from:LOCAL?'local':'claude',probs:st.q,days:st.d,mistakes:st.m}}
+const bkJson=()=>JSON.stringify(backupData(),null,1);
+async function importBackup(b){
+ if(!b||b.app!==APP)throw new Error('这不是 MAOL 决赛冲刺的备份');
+ const ts=x=>x&&typeof x==='object'?(x.updated||x.t||0):0;let n=0;
+ for(const [col,k] of Object.entries(COLS)){const src=b[col];if(!src||typeof src!=='object')continue;
+  for(let [id,d] of Object.entries(src)){if(!id||id.includes('/'))continue;if(d===true||d===false)d={ok:d};if(!d||typeof d!=='object')continue;
+   const o=st[k][id];if(o&&ts(o)>=ts(d))continue;
+   st[k][id]=d;n++;if(db)await db.doc(col+'/'+id).set(d)}}
+ local();renderAll();return n}
+const sheet=$('#bkSheet');let lastFocus=null;
+function closeSheet(){sheet.hidden=true;if(lastFocus)lastFocus.focus()}
+$('#bkOpen').onclick=()=>{lastFocus=document.activeElement;renderSyncBox();$('#syMsg').textContent='';$('#bkMsg').textContent='';$('#bkText').value='';$('#bkFile').value='';
+ $('#bkMode').textContent=LOCAL?(Cloud.on()?'已登录同步账号：改动先存在这个设备上，联网后自动上传，其他设备每 20 秒拉一次。':'本地模式：数据存在这个浏览器里。在下面登录就能在多台设备间同步，也可以隔几天下载一份备份。'):'在 claude.ai 上，数据跟着你的 Claude 账号走。去不能用 Claude 的地方之前，先下载一份备份，到本地版（GitHub Pages）里导入。';
+ sheet.hidden=false;$('#bkClose').focus()};
+$('#bkClose').onclick=closeSheet;
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+$('#bkDown').onclick=async()=>{const fn=`maol-backup-${today}.json`,msg=$('#bkMsg');
+ if(!LOCAL){if(!dls){msg.textContent='这里不能下载文件，请用“复制为文本”。';return}
+  try{await dls.save({filename:fn,data:bkJson()});msg.textContent='已保存 '+fn}catch(e){msg.textContent='没有保存'+(e?.message?'：'+e.message:'')+'。可以用“复制为文本”。'}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bkJson()],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);msg.textContent='如果没看到文件，请用“复制为文本”。'};
+$('#bkCopy').onclick=async()=>{const j=bkJson(),t=$('#bkText');
+ try{await navigator.clipboard.writeText(j);toast(`已复制（${Object.keys(st.q).length} 题、${Object.keys(st.m).length} 条错题）。粘贴到备忘录或 .json 文件里保存。`)}
+ catch(e){t.value=j;t.focus();t.select();toast('已选中，按 ⌘C / Ctrl+C 复制。')}};
+$('#bkGo').onclick=async()=>{const b=$('#bkGo'),msg=$('#bkMsg');
+ try{const f=$('#bkFile').files[0];const raw=f?await f.text():$('#bkText').value.trim();if(!raw){msg.textContent='先选文件或粘贴文本。';return}
+  b.disabled=true;msg.textContent='正在导入……';const n=await importBackup(JSON.parse(raw));msg.textContent=n?`导入了 ${n} 条。`:'已经是最新的了。';$('#bkFile').value='';$('#bkText').value='';toast(n?`导入了 ${n} 条`:'已经是最新的了')}
+ catch(e){msg.textContent='导入失败：'+(e instanceof SyntaxError?'这不是有效的备份文本':e.message||e)}
+ b.disabled=false};
+
+function renderSyncBox(){$('#syncBox').hidden=!LOCAL;if(!LOCAL)return;
+ const signed=!!Cloud.sess;$('#syIn').hidden=signed;$('#syOut').hidden=!signed;
+ const p=LDB?.pending()||0;
+ $('#syStatus').textContent=signed?`已登录：${Cloud.sess.email||''}。${Cloud.state==='ok'?'上次同步 '+hm(Cloud.lastOk)+'。':Cloud.state==='off'?'现在连不上服务器，改动先存在这个设备上。':Cloud.state==='auth'?'请重新登录以继续同步。':''}${p?` 还有 ${p} 条改动等待上传。`:''}`:'在每台设备（电脑、手机）上用同一个账号登录，就能看到同样的进度。'}
+async function syGo(create){const msg=$('#syMsg');
+ const email=$('#syEmail').value.trim(),pw=$('#syPass').value;if(!email||pw.length<6){msg.textContent='请输入邮箱和至少 6 位的密码。';return}
+ for(const b of [$('#sySign'),$('#syNew')])b.disabled=true;msg.textContent=create?'正在注册……':'正在登录……';
+ try{const r=await Cloud.signIn(email,pw,create);$('#syPass').value='';
+  msg.textContent=r==='confirm'?'请去邮箱点确认链接，然后回来点“登录”。':Cloud.state==='ok'?'已登录，这台设备已同步。':'已登录。'+(Cloud.err?'同步暂时失败：'+Cloud.err:'')}
+ catch(e){msg.textContent=(create?'注册':'登录')+'失败：'+(e.name==='AbortError'?'服务器没有响应':e.message)}
+ for(const b of [$('#sySign'),$('#syNew')])b.disabled=false;renderSyncBox()}
+$('#sySign').onclick=()=>syGo(false);$('#syNew').onclick=()=>syGo(true);
+$('#syPass').addEventListener('keydown',e=>{if(e.key==='Enter')syGo(false)});
+$('#syNow').onclick=async()=>{$('#syMsg').textContent='正在同步……';await Cloud.sync();$('#syMsg').textContent=Cloud.state==='ok'?'已是最新。':'同步失败：'+(Cloud.err||'请再试一次');renderSyncBox()};
+$('#syBye').onclick=()=>{Cloud.signOut();renderSyncBox()};
+
+/* ---------- boot ---------- */
+const sj=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort((a,b)=>a[0]<b[0]?-1:1)):v);
+let rq=0;const later=()=>{if(!rq)rq=setTimeout(()=>{rq=0;renderAll()},0)};
+function listen(){
+ for(const [col,k] of Object.entries(COLS))db.collection(col).onSnapshot(snap=>{
+  if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+  const m={};for(const s of snap.docs)m[s.id]=s.data();
+  if(sj(m)===sj(st[k]))return;
+  st[k]=m;local();later()},()=>{toast('连不上数据，刷新页面再试')});
+}
+(async()=>{
+ if(window.claude&&claude.use){
+  claude.use('downloads').then(x=>{dls=x}).catch(()=>{});
+  let d=null;try{d=await claude.use('db')}catch(e){}
+  if(!d){setSync();return}
+  db=d;setSync();listen();return}
+ LOCAL=true;$('#inst').hidden=true;
+ try{localStorage.setItem(LKEY+'-t','1')}catch(e){toast('这个浏览器不让保存数据，请换 Safari 或 Chrome');setSync();return}
+ db=localDB();
+ /* first run on this origin: bring in the quick copy an earlier version kept */
+ const old=readOld();if(LDB.empty()&&old){for(const [col,k] of Object.entries(COLS))for(const [id,v] of Object.entries(old[k]||{})){const d=v===true||v===false?{ok:v}:v;if(d&&typeof d==='object')await db.doc(col+'/'+id).set(d)}}
+ for(const k of Object.values(COLS))st[k]={};
+ listen();renderAll();setTimeout(()=>Cloud.sync(),300);
+ setTimeout(()=>{if(!Object.keys(st.q).length&&!Object.keys(st.d).length&&!Object.keys(st.m).length)toast('本地模式。把数据带过来：点上面的“同步与备份”。')},1500);
+})();
+}
+</script>
+</body>
+</html>
